@@ -1,6 +1,7 @@
 package org.ahocorasick.trie;
 
 public abstract class Token {
+
     private String fragment;
 
     public Token(String fragment) {
@@ -8,7 +9,7 @@ public abstract class Token {
     }
 
     public String getFragment() {
-        return this.fragment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract boolean isMatch();

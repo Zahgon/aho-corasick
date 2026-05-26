@@ -6,7 +6,6 @@ public class IntervalableComparatorByPosition implements Comparator<Intervalable
 
     @Override
     public int compare(final Intervalable intervalable, final Intervalable intervalable2) {
-        return intervalable.getStart() - intervalable2.getStart();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

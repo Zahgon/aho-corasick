@@ -7,16 +7,15 @@ public class MatchToken extends Token {
     public MatchToken(final String fragment, final Emit emit) {
         super(fragment);
         this.emit = emit;
-
     }
 
     @Override
     public boolean isMatch() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Emit getEmit() {
-        return this.emit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

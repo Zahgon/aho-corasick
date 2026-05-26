@@ -13,42 +13,42 @@ public class TrieConfig {
     private boolean stopOnHit = false;
 
     public boolean isStopOnHit() {
-        return stopOnHit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setStopOnHit(boolean stopOnHit) {
-        this.stopOnHit = stopOnHit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isAllowOverlaps() {
-        return allowOverlaps;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAllowOverlaps(boolean allowOverlaps) {
-        this.allowOverlaps = allowOverlaps;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isOnlyWholeWords() {
-        return onlyWholeWords;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setOnlyWholeWords(boolean onlyWholeWords) {
-        this.onlyWholeWords = onlyWholeWords;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isOnlyWholeWordsWhiteSpaceSeparated() {
-        return onlyWholeWordsWhiteSpaceSeparated;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setOnlyWholeWordsWhiteSpaceSeparated(boolean onlyWholeWordsWhiteSpaceSeparated) {
-        this.onlyWholeWordsWhiteSpaceSeparated = onlyWholeWordsWhiteSpaceSeparated;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isCaseInsensitive() {
-        return caseInsensitive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCaseInsensitive(boolean caseInsensitive) {
-        this.caseInsensitive = caseInsensitive;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -2,7 +2,6 @@ package org.ahocorasick.trie;
 
 import java.util.ArrayList;
 import java.util.Collection;
-
 import org.ahocorasick.trie.PayloadTrie.PayloadTrieBuilder;
 import org.ahocorasick.trie.handler.EmitHandler;
 import org.ahocorasick.trie.handler.StatefulPayloadEmitDelegateHandler;
@@ -24,8 +23,7 @@ public class Trie {
     }
 
     public Collection<Token> tokenize(final String text) {
-        Collection<PayloadToken<String>> tokens = this.payloadTrie.tokenize(text);
-        return asTokens(tokens);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Collection<Token> asTokens(Collection<PayloadToken<String>> tokens) {
@@ -49,23 +47,20 @@ public class Trie {
     }
 
     public Collection<Emit> parseText(final CharSequence text) {
-        Collection<PayloadEmit<String>> parsedText = this.payloadTrie.parseText(text);
-        return asEmits(parsedText);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("UnusedReturnValue")
-    public Collection<Emit> parseText( final CharSequence text, final StatefulEmitHandler emitHandler) {
-        Collection<PayloadEmit<String>> parsedText = this.payloadTrie.parseText(text,
-                new StatefulPayloadEmitDelegateHandler(emitHandler));
-        return asEmits(parsedText);
+    public Collection<Emit> parseText(final CharSequence text, final StatefulEmitHandler emitHandler) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean containsMatch(final CharSequence text) {
-        return firstMatch(text) != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void parseText(final CharSequence text, final EmitHandler emitHandler) {
-        this.payloadTrie.parseText(text, new PayloadEmitDelegateHandler(emitHandler));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,14 +70,7 @@ public class Trie {
      * @return {@code null} if no matches found.
      */
     public Emit firstMatch(final CharSequence text) {
-        assert text != null;
-
-        final PayloadEmit<String> payload = this.payloadTrie.firstMatch( text );
-        return payload == null
-          ? null
-          : new Emit( payload.getStart(),
-                      payload.getEnd(),
-                      payload.getKeyword() );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,7 +79,7 @@ public class Trie {
      * @return The builder used to configure its Trie.
      */
     public static TrieBuilder builder() {
-        return new TrieBuilder();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class TrieBuilder {
@@ -113,9 +101,7 @@ public class Trie {
          * @return This builder.
          */
         public TrieBuilder ignoreCase() {
-            delegate.ignoreCase();
-//            this.trieConfig.setCaseInsensitive(true);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -124,8 +110,7 @@ public class Trie {
          * @return This builder.
          */
         public TrieBuilder ignoreOverlaps() {
-            delegate.ignoreOverlaps();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -136,8 +121,7 @@ public class Trie {
          * @throws NullPointerException if the keyword is null.
          */
         public TrieBuilder addKeyword(final String keyword) {
-            delegate.addKeyword(keyword, null);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -147,10 +131,7 @@ public class Trie {
          * @return This builder.
          */
         public TrieBuilder addKeywords(final String... keywords) {
-            for (String keyword : keywords) {
-                delegate.addKeyword(keyword, null);
-            }
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -160,11 +141,8 @@ public class Trie {
          * @return This builder.
          */
         @SuppressWarnings("unused")
-        public TrieBuilder addKeywords( final Collection<String> keywords ) {
-            for (String keyword : keywords) {
-                this.delegate.addKeyword(keyword, null);
-            }
-            return this;
+        public TrieBuilder addKeywords(final Collection<String> keywords) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -173,8 +151,7 @@ public class Trie {
          * @return This builder.
          */
         public TrieBuilder onlyWholeWords() {
-            this.delegate.onlyWholeWords();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -185,8 +162,7 @@ public class Trie {
          * @return This builder.
          */
         public TrieBuilder onlyWholeWordsWhiteSpaceSeparated() {
-            this.delegate.onlyWholeWordsWhiteSpaceSeparated();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -195,8 +171,7 @@ public class Trie {
          * @return This builder.
          */
         public TrieBuilder stopOnHit() {
-            this.delegate.stopOnHit();
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -205,8 +180,7 @@ public class Trie {
          * @return The configured Trie.
          */
         public Trie build() {
-            PayloadTrie<String> payloadTrie = this.delegate.build();
-            return new Trie(payloadTrie);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -214,7 +188,7 @@ public class Trie {
          * @deprecated Use ignoreCase()
          */
         public TrieBuilder caseInsensitive() {
-            return ignoreCase();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -222,7 +196,7 @@ public class Trie {
          * @deprecated Use ignoreOverlaps()
          */
         public TrieBuilder removeOverlaps() {
-            return ignoreOverlaps();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -13,13 +13,10 @@ public class PayloadEmitDelegateHandler implements PayloadEmitHandler<String> {
 
     public PayloadEmitDelegateHandler(EmitHandler handler) {
         this.handler = handler;
-
     }
 
     @Override
     public boolean emit(PayloadEmit<String> emit) {
-        Emit newEmit = new Emit(emit.getStart(), emit.getEnd(), emit.getKeyword());
-        return handler.emit(newEmit);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

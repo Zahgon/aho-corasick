@@ -5,7 +5,7 @@ import org.ahocorasick.interval.Intervalable;
 
 /**
  * Contains a matched term and its associated payload data.
- * 
+ *
  * @param <T> Type of the wrapped payload-data.
  * @author Daniel Beck
  */
@@ -17,7 +17,7 @@ public class PayloadEmit<T> extends Interval implements Intervalable {
 
     /**
      * Created a PayloadEmit
-     * 
+     *
      * @param start   Start of the matched search term.
      * @param end     End of the matched search term.
      * @param keyword Keyword that matched.
@@ -30,20 +30,20 @@ public class PayloadEmit<T> extends Interval implements Intervalable {
     }
 
     public String getKeyword() {
-        return this.keyword;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the payload associated to this emit.
-     * 
+     *
      * @return the associated payload
      */
     public T getPayload() {
-        return this.payload;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return super.toString() + "=" + this.keyword + (this.payload != null ? "->" + this.payload : "");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

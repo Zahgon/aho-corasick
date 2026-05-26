@@ -10,12 +10,10 @@ public class DefaultToken extends Token {
     }
 
     public boolean isMatch() {
-        return payloadToken.isMatch();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Emit getEmit() {
-        PayloadEmit<String> emit = payloadToken.getEmit();
-        return new Emit(emit.getStart(), emit.getEnd(), emit.getKeyword());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

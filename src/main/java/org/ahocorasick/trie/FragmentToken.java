@@ -8,12 +8,11 @@ public class FragmentToken extends Token {
 
     @Override
     public boolean isMatch() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Emit getEmit() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

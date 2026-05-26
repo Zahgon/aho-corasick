@@ -10,6 +10,7 @@ import org.ahocorasick.trie.PayloadEmit;
 public class Interval implements Intervalable {
 
     private final int start;
+
     private final int end;
 
     /**
@@ -30,7 +31,7 @@ public class Interval implements Intervalable {
      */
     @Override
     public int getStart() {
-        return this.start;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -40,7 +41,7 @@ public class Interval implements Intervalable {
      */
     @Override
     public int getEnd() {
-        return this.end;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -50,7 +51,7 @@ public class Interval implements Intervalable {
      */
     @Override
     public int size() {
-        return end - start + 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -61,37 +62,26 @@ public class Interval implements Intervalable {
      * @return true The intervals overlap.
      */
     public boolean overlapsWith(final Interval other) {
-        return this.start <= other.getEnd() &&
-                this.end >= other.getStart();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean overlapsWith(int point) {
-        return this.start <= point && point <= this.end;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (!(o instanceof Intervalable)) {
-            return false;
-        }
-        Intervalable other = (Intervalable) o;
-        return this.start == other.getStart() &&
-                this.end == other.getEnd();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return this.start % 100 + this.end % 100;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int compareTo(Object o) {
-        if (!(o instanceof Intervalable)) {
-            return -1;
-        }
-        Intervalable other = (Intervalable) o;
-        int comparison = this.start - other.getStart();
-        return comparison != 0 ? comparison : this.end - other.getEnd();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,6 +92,6 @@ public class Interval implements Intervalable {
      */
     @Override
     public String toString() {
-        return this.start + ":" + this.end;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

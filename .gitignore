@@ -4,3 +4,7 @@ src/main/java/Main.java
 *.txt
 docs
 /target/
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

@@ -1,6 +1,6 @@
 package org.ahocorasick.trie;
 
-/***
+/**
  * PayloadToken holds a text ("the fragment") an emits some output. If
  * {@link #isMatch()} returns {@code true}, the token matched a search term.
  *
@@ -9,6 +9,7 @@ package org.ahocorasick.trie;
  * @param <T> The Type of the emitted payloads.
  */
 public abstract class PayloadToken<T> {
+
     private String fragment;
 
     public PayloadToken(String fragment) {
@@ -16,7 +17,7 @@ public abstract class PayloadToken<T> {
     }
 
     public String getFragment() {
-        return this.fragment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

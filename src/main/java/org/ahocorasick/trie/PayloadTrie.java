@@ -1,13 +1,11 @@
 package org.ahocorasick.trie;
 
 import static java.lang.Character.isWhitespace;
-
 import java.util.LinkedList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Queue;
 import java.util.concurrent.LinkedBlockingDeque;
-
 import org.ahocorasick.interval.IntervalTree;
 import org.ahocorasick.interval.Intervalable;
 import org.ahocorasick.trie.handler.DefaultPayloadEmitHandler;
@@ -48,7 +46,6 @@ public class PayloadTrie<T> {
         if (keyword.isEmpty()) {
             return;
         }
-
         addState(keyword).addEmit(new Payload<>(keyword, emit));
     }
 
@@ -62,7 +59,6 @@ public class PayloadTrie<T> {
         if (keyword.isEmpty()) {
             return;
         }
-
         addState(keyword).addEmit(new Payload<>(keyword, null));
     }
 
@@ -82,36 +78,15 @@ public class PayloadTrie<T> {
      * @return the emitted outputs
      */
     public Collection<PayloadToken<T>> tokenize(final String text) {
-        final Collection<PayloadToken<T>> tokens = new LinkedList<>();
-        final Collection<PayloadEmit<T>> collectedEmits = parseText(text);
-        int lastCollectedPosition = -1;
-
-        for (final PayloadEmit<T> emit : collectedEmits) {
-            if (emit.getStart() - lastCollectedPosition > 1) {
-                tokens.add( createFragment( emit, text, lastCollectedPosition) );
-            }
-
-            tokens.add(createMatch(emit, text));
-            lastCollectedPosition = emit.getEnd();
-        }
-
-        if (text.length() - lastCollectedPosition > 1) {
-            tokens.add( createFragment( null, text, lastCollectedPosition) );
-        }
-
-        return tokens;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private PayloadToken<T> createFragment(final PayloadEmit<T> emit, final String text, final int lastCollectedPosition) {
-        return new PayloadFragmentToken<>(
-            text.substring( lastCollectedPosition + 1,
-                            emit == null ? text.length() : emit.getStart() ) );
+        return new PayloadFragmentToken<>(text.substring(lastCollectedPosition + 1, emit == null ? text.length() : emit.getStart()));
     }
 
     private PayloadToken<T> createMatch(PayloadEmit<T> emit, String text) {
-        return new PayloadMatchToken<>( text.substring( emit.getStart(),
-                                                        emit.getEnd() + 1 ),
-                                        emit );
+        return new PayloadMatchToken<>(text.substring(emit.getStart(), emit.getEnd() + 1), emit);
     }
 
     /**
@@ -121,7 +96,7 @@ public class PayloadTrie<T> {
      * @return A collection of emits.
      */
     public Collection<PayloadEmit<T>> parseText(final CharSequence text) {
-        return parseText(text, new DefaultPayloadEmitHandler<>());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -134,16 +109,7 @@ public class PayloadTrie<T> {
      */
     @SuppressWarnings("unchecked")
     public Collection<PayloadEmit<T>> parseText(final CharSequence text, final StatefulPayloadEmitHandler<T> emitHandler) {
-        parseText(text, (PayloadEmitHandler<T>) emitHandler);
-
-        final List<PayloadEmit<T>> collectedEmits = emitHandler.getEmits();
-
-        if (!trieConfig.isAllowOverlaps()) {
-            IntervalTree intervalTree = new IntervalTree((List<Intervalable>) (List<?>) collectedEmits);
-            intervalTree.removeOverlaps((List<Intervalable>) (List<?>) collectedEmits);
-        }
-
-        return collectedEmits;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -155,7 +121,7 @@ public class PayloadTrie<T> {
      *         false.
      */
     public boolean containsMatch(final CharSequence text) {
-        return firstMatch(text) != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -166,21 +132,7 @@ public class PayloadTrie<T> {
      * @param emitHandler The handler that will be used to parse the text.
      */
     public void parseText(final CharSequence text, final PayloadEmitHandler<T> emitHandler) {
-        PayloadState<T> currentState = getRootState();
-
-        for (int position = 0; position < text.length(); position++) {
-            char character = text.charAt( position);
-
-            if (trieConfig.isCaseInsensitive()) {
-                character = Character.toLowerCase(character);
-            }
-
-            currentState = getState(currentState, character);
-            final Collection<Payload<T>> payloads = currentState.emit();
-            if (processEmits(text, position, payloads, emitHandler) && trieConfig.isStopOnHit()) {
-                return;
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -190,93 +142,45 @@ public class PayloadTrie<T> {
      * @return {@code null} if no matches found.
      */
     public PayloadEmit<T> firstMatch(final CharSequence text) {
-        assert text != null;
-
-        if (!trieConfig.isAllowOverlaps()) {
-            // Slow path. Needs to find all the matches to detect overlaps.
-            final Collection<PayloadEmit<T>> parseText = parseText(text);
-
-            if (parseText != null && !parseText.isEmpty()) {
-                return parseText.iterator().next();
-            }
-        } else {
-            // Fast path. Returns first match found.
-            PayloadState<T> currentState = getRootState();
-
-            for (int position = 0; position < text.length(); position++) {
-                char character = text.charAt( position);
-
-                if (trieConfig.isCaseInsensitive()) {
-                    character = Character.toLowerCase(character);
-                }
-
-                currentState = getState(currentState, character);
-                Collection<Payload<T>> payloads = currentState.emit();
-
-                if (payloads != null && !payloads.isEmpty()) {
-                    for (final Payload<T> payload : payloads) {
-                        final PayloadEmit<T> emit = new PayloadEmit<>(position - payload.getKeyword().length() + 1, position,
-                                payload.getKeyword(), payload.getData());
-                        if (trieConfig.isOnlyWholeWords()) {
-                            if (!isPartialMatch(text, emit)) {
-                                return emit;
-                            }
-                        } else {
-                            return emit;
-                        }
-                    }
-                }
-            }
-        }
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isPartialMatch(final CharSequence searchText, final PayloadEmit<T> emit) {
-        return (emit.getStart() != 0 && Character.isAlphabetic(searchText.charAt(emit.getStart() - 1)))
-                || (emit.getEnd() + 1 != searchText.length() && Character.isAlphabetic(searchText.charAt(emit.getEnd() + 1)));
+        return (emit.getStart() != 0 && Character.isAlphabetic(searchText.charAt(emit.getStart() - 1))) || (emit.getEnd() + 1 != searchText.length() && Character.isAlphabetic(searchText.charAt(emit.getEnd() + 1)));
     }
 
     private boolean isPartialMatchWhiteSpaceSeparated(final CharSequence searchText, final PayloadEmit<T> emit) {
         final long size = searchText.length();
-        return (emit.getStart() != 0 && !isWhitespace(searchText.charAt(emit.getStart() - 1)))
-                || (emit.getEnd() + 1 != size && !isWhitespace(searchText.charAt(emit.getEnd() + 1)));
+        return (emit.getStart() != 0 && !isWhitespace(searchText.charAt(emit.getStart() - 1))) || (emit.getEnd() + 1 != size && !isWhitespace(searchText.charAt(emit.getEnd() + 1)));
     }
 
     private PayloadState<T> getState(PayloadState<T> currentState, final Character character) {
         PayloadState<T> newCurrentState = currentState.nextState(character);
-
         while (newCurrentState == null) {
             currentState = currentState.failure();
             newCurrentState = currentState.nextState(character);
         }
-
         return newCurrentState;
     }
 
     private void constructFailureStates() {
         final Queue<PayloadState<T>> queue = new LinkedBlockingDeque<>();
         final PayloadState<T> startState = getRootState();
-
         // First, set the fail state of all depth 1 states to the root state
         for (PayloadState<T> depthOneState : startState.getStates()) {
             depthOneState.setFailure(startState);
             queue.add(depthOneState);
         }
-
         // Second, determine the fail state for all depth > 1 state
         while (!queue.isEmpty()) {
             final PayloadState<T> currentState = queue.remove();
-
             for (final Character transition : currentState.getTransitions()) {
                 PayloadState<T> targetState = currentState.nextState(transition);
                 queue.add(targetState);
-
                 PayloadState<T> traceFailureState = currentState.failure();
                 while (traceFailureState.nextState(transition) == null) {
                     traceFailureState = traceFailureState.failure();
                 }
-
                 final PayloadState<T> newFailureState = traceFailureState.nextState(transition);
                 targetState.setFailure(newFailureState);
                 targetState.addEmit(newFailureState.emit());
@@ -287,17 +191,14 @@ public class PayloadTrie<T> {
     private boolean processEmits(final CharSequence text, final int position, final Collection<Payload<T>> payloads, final PayloadEmitHandler<T> emitHandler) {
         boolean emitted = false;
         for (final Payload<T> payload : payloads) {
-            final PayloadEmit<T> payloadEmit = new PayloadEmit<>(position - payload.getKeyword().length() + 1,
-                    position, payload.getKeyword(), payload.getData());
-            if (!(trieConfig.isOnlyWholeWords() && isPartialMatch(text, payloadEmit)) &&
-                    !(trieConfig.isOnlyWholeWordsWhiteSpaceSeparated() && isPartialMatchWhiteSpaceSeparated(text, payloadEmit))) {
+            final PayloadEmit<T> payloadEmit = new PayloadEmit<>(position - payload.getKeyword().length() + 1, position, payload.getKeyword(), payload.getData());
+            if (!(trieConfig.isOnlyWholeWords() && isPartialMatch(text, payloadEmit)) && !(trieConfig.isOnlyWholeWordsWhiteSpaceSeparated() && isPartialMatchWhiteSpaceSeparated(text, payloadEmit))) {
                 emitted = emitHandler.emit(payloadEmit) || emitted;
                 if (emitted && trieConfig.isStopOnHit()) {
                     break;
                 }
             }
         }
-
         return emitted;
     }
 
@@ -316,7 +217,7 @@ public class PayloadTrie<T> {
      * @return The builder used to configure its Trie.
      */
     public static <T> PayloadTrieBuilder<T> builder() {
-        return new PayloadTrieBuilder<>();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -345,8 +246,7 @@ public class PayloadTrie<T> {
          * @return This builder.
          */
         public PayloadTrieBuilder<T> ignoreCase() {
-            this.trieConfig.setCaseInsensitive(true);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -355,8 +255,7 @@ public class PayloadTrie<T> {
          * @return This builder.
          */
         public PayloadTrieBuilder<T> ignoreOverlaps() {
-            this.trieConfig.setAllowOverlaps(false);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -368,8 +267,7 @@ public class PayloadTrie<T> {
          * @throws NullPointerException if the keyword is null.
          */
         public PayloadTrieBuilder<T> addKeyword(final String keyword) {
-            this.trie.addKeyword(keyword);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -382,8 +280,7 @@ public class PayloadTrie<T> {
          * @throws NullPointerException if the keyword is null.
          */
         public PayloadTrieBuilder<T> addKeyword(final String keyword, final T payload) {
-            this.trie.addKeyword(keyword, payload);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -394,10 +291,7 @@ public class PayloadTrie<T> {
          * @return This builder.
          */
         public PayloadTrieBuilder<T> addKeywords(final Collection<Payload<T>> keywords) {
-            for (Payload<T> payload : keywords) {
-                this.trie.addKeyword(payload.getKeyword(), payload.getData());
-            }
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -406,8 +300,7 @@ public class PayloadTrie<T> {
          * @return This builder.
          */
         public PayloadTrieBuilder<T> onlyWholeWords() {
-            this.trieConfig.setOnlyWholeWords(true);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -418,8 +311,7 @@ public class PayloadTrie<T> {
          * @return This builder.
          */
         public PayloadTrieBuilder<T> onlyWholeWordsWhiteSpaceSeparated() {
-            this.trieConfig.setOnlyWholeWordsWhiteSpaceSeparated(true);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -428,8 +320,7 @@ public class PayloadTrie<T> {
          * @return This builder.
          */
         public PayloadTrieBuilder<T> stopOnHit() {
-            trie.trieConfig.setStopOnHit(true);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -438,8 +329,7 @@ public class PayloadTrie<T> {
          * @return The configured PayloadTrie.
          */
         public PayloadTrie<T> build() {
-            this.trie.constructFailureStates();
-            return this.trie;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**

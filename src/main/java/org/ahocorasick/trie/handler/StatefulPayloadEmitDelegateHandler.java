@@ -3,7 +3,6 @@ package org.ahocorasick.trie.handler;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
-
 import org.ahocorasick.trie.Emit;
 import org.ahocorasick.trie.PayloadEmit;
 
@@ -17,7 +16,6 @@ public class StatefulPayloadEmitDelegateHandler implements StatefulPayloadEmitHa
 
     public StatefulPayloadEmitDelegateHandler(StatefulEmitHandler handler) {
         this.handler = handler;
-
     }
 
     private static List<PayloadEmit<String>> asEmits(Collection<Emit> emits) {
@@ -30,13 +28,11 @@ public class StatefulPayloadEmitDelegateHandler implements StatefulPayloadEmitHa
 
     @Override
     public boolean emit(PayloadEmit<String> emit) {
-        Emit newEmit = new Emit(emit.getStart(), emit.getEnd(), emit.getKeyword());
-        return handler.emit(newEmit);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<PayloadEmit<String>> getEmits() {
-        List<Emit> emits = this.handler.getEmits();
-        return asEmits(emits);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

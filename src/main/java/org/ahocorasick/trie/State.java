@@ -60,75 +60,57 @@ public class State {
 
     private State nextState(final Character character, final boolean ignoreRootState) {
         State nextState = this.success.get(character);
-
         if (!ignoreRootState && nextState == null && this.rootState != null) {
             nextState = this.rootState;
         }
-
         return nextState;
     }
 
     public State nextState(final Character character) {
-        return nextState(character, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public State nextStateIgnoreRootState(Character character) {
-        return nextState(character, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public State addState(String keyword) {
-        State state = this;
-
-        for (final Character character : keyword.toCharArray()) {
-            state = state.addState(character);
-        }
-
-        return state;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public State addState(Character character) {
-        State nextState = nextStateIgnoreRootState(character);
-        if (nextState == null) {
-            nextState = new State(this.depth + 1);
-            this.success.put(character, nextState);
-        }
-        return nextState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getDepth() {
-        return this.depth;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addEmit(String keyword) {
-        if (this.emits == null) {
-            this.emits = new TreeSet<>();
-        }
-        this.emits.add(keyword);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addEmit(Collection<String> emits) {
-        for (String emit : emits) {
-            addEmit(emit);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Collection<String> emit() {
-        return this.emits == null ? Collections.<String>emptyList() : this.emits;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public State failure() {
-        return this.failure;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFailure(State failState) {
-        this.failure = failState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Collection<State> getStates() {
-        return this.success.values();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Collection<Character> getTransitions() {
-        return this.success.keySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

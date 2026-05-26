@@ -6,7 +6,7 @@ package org.ahocorasick.trie;
  * This token indicates a matching search term was found, so {@link #isMatch()}
  * always returns {@code true}.
  * </p>
- * 
+ *
  * @author Daniel Beck
  *
  * @param <T> The Type of the emitted payloads.
@@ -22,11 +22,11 @@ public class PayloadMatchToken<T> extends PayloadToken<T> {
 
     @Override
     public boolean isMatch() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public PayloadEmit<T> getEmit() {
-        return this.emit;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

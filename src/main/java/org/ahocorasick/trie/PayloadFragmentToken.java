@@ -1,12 +1,12 @@
 package org.ahocorasick.trie;
 
-/***
+/**
  * Container for a token ("the fragment") that can emit a type of payload.
  * <p>
  * This token indicates a matching search term was not found, so
  * {@link #isMatch()} always returns {@code false}.
  * </p>
- * 
+ *
  * @author Daniel Beck
  *
  * @param <T> The Type of the emitted payloads.
@@ -19,7 +19,7 @@ public class PayloadFragmentToken<T> extends PayloadToken<T> {
 
     @Override
     public boolean isMatch() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -27,6 +27,6 @@ public class PayloadFragmentToken<T> extends PayloadToken<T> {
      */
     @Override
     public PayloadEmit<T> getEmit() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -65,80 +65,68 @@ public class PayloadState<T> {
 
     private PayloadState<T> nextState(final Character character, final boolean ignoreRootState) {
         PayloadState<T> nextState = this.success.get(character);
-
         if (!ignoreRootState && nextState == null && this.rootState != null) {
             nextState = this.rootState;
         }
-
         return nextState;
     }
 
     public PayloadState<T> nextState(final Character character) {
-        return nextState(character, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public PayloadState<T> nextStateIgnoreRootState(Character character) {
-        return nextState(character, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public PayloadState<T> addState(Character character) {
-        PayloadState<T> nextState = nextStateIgnoreRootState(character);
-        if (nextState == null) {
-            nextState = new PayloadState<>(this.depth + 1);
-            this.success.put(character, nextState);
-        }
-        return nextState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getDepth() {
-        return this.depth;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Adds a payload to be emitted for this state.
-     * 
+     *
      * @param payload to be emitted.
      */
     public void addEmit(Payload<T> payload) {
-        if (this.emits == null) {
-            this.emits = new TreeSet<>();
-        }
-        this.emits.add(payload);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Adds a collection of payloads to be emitted for this state.
-     * 
+     *
      * @param emits Collection of payloads to be emitted.
      */
     public void addEmit(Collection<Payload<T>> emits) {
-        for (Payload<T> emit : emits) {
-            addEmit(emit);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns a collection of emitted payloads for this state.
-     * 
+     *
      * @return Collection of emitted payloads.
      */
     public Collection<Payload<T>> emit() {
-        return this.emits == null ? Collections.<Payload<T>>emptyList() : this.emits;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public PayloadState<T> failure() {
-        return this.failure;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFailure(PayloadState<T> failState) {
-        this.failure = failState;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Collection<PayloadState<T>> getStates() {
-        return this.success.values();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Collection<Character> getTransitions() {
-        return this.success.keySet();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
